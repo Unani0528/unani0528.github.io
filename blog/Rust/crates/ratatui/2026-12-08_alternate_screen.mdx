@@ -1,0 +1,32 @@
+---
+# 1. 기본 정보 및 SEO
+title: "[ratatui] Alternate Screen"
+description: "ratatui의 Alternate Screen에 대하여"
+slug: "/rust/crates/ratatui/alternate_screen"
+authors: unani
+
+# 2. 작성일 및 상태 제어
+date: 2026-12-08 13:54
+draft: false
+
+# 3. 사이드바 및 네비게이션 제어
+sidebar_label: "[Rust|ratatui] Alternate Screen"
+#sidebar_position: 1
+
+# 4. 분류 및 메타데이터
+tags: [Rust, ratatui, TUI, Terminal, UI, UX]
+keywords: [Rust, ratatui, TUI, Terminal, UI, UX]
+#image: "/img/social-card.png"
+---
+
+# [ratatui] Alternate Screen
+
+Alternate Screen은 메인 화면과 구분되어 일부 터미널이 제공하는 별도의 버퍼다.
+활성화되면 터미널은 메이 하면의 기존 내용을 숨기고 대체 화면을 표시한다.
+앱은 일반 터미널 디스플레이를 다루듯 이 화면에 출력할 수 있고, 앱이 종료되면 터미널이 다시 메인 화면으로 이동한다.(웹 브라우저의 새 창을 여는것과 비슷한 개념)
+
+Command Line이나 다른 터미널 컨텐츠를 그대로 사용하면서, 전체 터미널 창을 쓸 때 유용하다.
+
+{/*truncate*/}
+
+앱을 실행하기 전에 표시되던 내용이 앱 종료 후 다시 나타나므로, 앱과 일반 터미널 세션 사이를 매끄럽게 전환할 수 있다.
