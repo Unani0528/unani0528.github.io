@@ -1,0 +1,29 @@
+---
+# 1. 기본 정보 및 SEO
+title: "[ratatui] Raw Mode"
+description: "ratatui의 Raw Mode에 대하여"
+slug: "/rust/crates/ratatui/raw_mode"
+authors: unani
+
+# 2. 작성일 및 상태 제어
+date: 2026-12-08 13:40
+draft: false
+
+# 3. 사이드바 및 네비게이션 제어
+sidebar_label: "[Rust|ratatui] Raw Mode"
+#sidebar_position: 1
+
+# 4. 분류 및 메타데이터
+tags: [Rust, ratatui, TUI, UI, UX, Terminal, raw mode]
+keywords: [Rust, ratatui, TUI, UI, UX, Terminal, raw mode]
+#image: "/img/social-card.png"
+---
+
+# [ratatui] Raw Mode
+
+`Raw Mode`는 터미널 입력과 출력에 대해 어떠한 ㅓ리나 핸들링도 수행하지 않는 모드다.
+즉 입력문자 에코(echoing), 라인 버퍼링(line buffering), 특수 문자 처리(`CTRL-C`, `SIGINT`등) 등의 기능이 비활성화된다.
+
+터미널 입출력을 완전히 제어하고 각 키 입력을 애플리케이션에서 직접 처리하려는 경우에 유용하다.
+
+{/*truncate*/}
