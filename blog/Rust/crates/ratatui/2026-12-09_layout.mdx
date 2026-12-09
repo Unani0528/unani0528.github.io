@@ -1,0 +1,47 @@
+---
+# 1. 기본 정보 및 SEO
+title: "[ratatui] 레이아웃(Layout)"
+description: "ratatui의 레이아웃(Layout)에 대하여"
+slug: "/rust/crates/ratatui/layout"
+authors: unani
+
+# 2. 작성일 및 상태 제어
+date: 2026-12-09 10:37
+draft: false
+
+# 3. 사이드바 및 네비게이션 제어
+sidebar_label: "[Rust|ratatui] Layout"
+#sidebar_position: 1
+
+# 4. 분류 및 메타데이터
+tags: [Rust, ratatui, TUI, Terminal, UI, UX, Layout]
+keywords: [Rust, ratatui, TUI, Terminal, UI, UX, Layout]
+#image: "/img/social-card.png"
+---
+
+# [ratatui] 레이아웃(Layout)
+
+터미널 앱에서 레이아웃과 배치를 다루기 위한 포괄적인 타입과 트레이트들을 제공한다.
+제약 조건(constraints)을 사용해 터미널 화면을 여러 영역으로 나누고, 위치와 크기를 관리해 복잡한 UI 배치를 처리할 수 있는 시스템을 구현한다.
+
+{/*truncate*/}
+
+## 좌표게(Coordinate System)
+
+`왼쪽 -> 오른쪽`, `위 -> 아래`의 방향으로 진행.
+원점(0,0)은 왼쪽 상단 모서리이다.
+
+x, y좌표는 `u16` 으로 표현된다.
+
+## 레이아웃 기초(Layout Fundamentals)
+
+TUI의 구조적 기반을 형성한다.
+`Layout` 구조체는 제약 기반 접근 방식을 사용해 사용 가능한 화면 공간을 직사각형 영역으로 나눈다.
+
+레이아웃을 만들 때 `Layout` 구조체가 필수는 아니다. \
+(위치와 크기를 직접 제어하고 싶으면 `Rect`영역을 생성해도 된다.)
+
+## 직사각형 영역(Rectangular Areas)
+
+모든 레이아웃 연산은 `Rect`타입으로 표현되는 직사각형 영역을 대상으로 동작한다.
+`Rect`는 왼쪽 상단 모서리 좌표와 크기로 지정되는 터미널 내 위치와 크기를 정의한다.
