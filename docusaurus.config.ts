@@ -17,7 +17,7 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: "https://unaninotes.kr",
+  url: "https://unani0528.github.io",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: "/",
@@ -25,7 +25,8 @@ const config: Config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: "Unani0528", // Usually your GitHub org/user name.
-  projectName: "Unani Notes", // Usually your repo name.
+  projectName: "unani0528.github.io", // Usually your repo name.
+  trailingSlash: false,
 
   onBrokenLinks: "throw",
 
@@ -33,8 +34,8 @@ const config: Config = {
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".
   i18n: {
-    defaultLocale: "ko",
-    locales: ["ko"],
+    defaultLocale: "en",
+    locales: ["en"],
   },
 
   presets: [
@@ -122,6 +123,7 @@ const config: Config = {
         {
           title: "Career & Me",
           items: [
+            /*
             {
               label: "Portfolio",
               to: "/portfolio",
@@ -131,6 +133,7 @@ const config: Config = {
               label: "Resume / CV",
               to: "/resume",
             },
+            */
             {
               label: "Projects",
               to: "/project", // Career 또는 Blog 카테고리 중 적절한 위치로 배치
@@ -146,16 +149,18 @@ const config: Config = {
             },
             {
               label: "Paper Review",
-              to: "/paper",
+              to: "/paper_and_standard",
             },
             {
               label: "Tags & Topics",
-              to: "/tags", // 작성 글이 쌓일 때 주제별로 찾아보기 용이
+              to: "/blog/tags", // 작성 글이 쌓일 때 주제별로 찾아보기 용이
             },
+            /*
             {
               label: "RSS Feed",
               href: "/rss.xml", // 기술 블로그 필수 요소 (구독용)
             },
+            */
           ],
         },
         {
@@ -213,6 +218,20 @@ const config: Config = {
           items: ["Docker", "Neovim", "Lazyvim", "Lazygit"],
         },
         { category: "OA", items: ["한글", "Word", "PowerPoint", "Execel"] },
+      ],
+      awards: [
+        {
+          id: "테스트",
+          title: "테스트 타이틀",
+          competition: "대회명",
+          host: "오픈소스개발자",
+          date: "2026-11-11",
+          description: "오픈소스 개발자대회에서 3위",
+          projectUrl: "/project/odoc",
+          sourceUrl: "https://www.github.com/unani0528",
+          liveUrl: "",
+          tags: ["opensource", "OSS"],
+        },
       ],
     },
     // DB로 관리? 혹은 어떤식으로 보여줄지 고민
