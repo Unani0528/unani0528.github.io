@@ -1,0 +1,345 @@
+---
+# 1. 기본 정보 및 SEO
+title: "[eilmeldung] INDEX"
+description: "eilmeldung 프로그램에 대하여"
+slug: "/oss/eilmeldung"
+authors: unani
+
+# 2. 작성일 및 상태 제어
+date: 2026-12-17 13:54
+draft: false
+
+# 3. 사이드바 및 네비게이션 제어
+sidebar_label: "[OSS|eilmeldung] INDEX"
+#sidebar_position: 1
+
+# 4. 분류 및 메타데이터
+tags: [OSS, Rust]
+keywords: [OSS, Rust]
+#image: "/img/social-card.png"
+---
+
+# [eilmeldung] INDEX
+
+[eilmeldung](https://github.com/christo-auer/eilmeldung)
+프로그램에 대해 분석한 글을 작성한 공간이다.
+
+{/*truncate*/}
+
+`Cargo.toml`
+
+```toml
+[package]
+name = "eilmeldung"
+version = "2.0.0"
+edition = "2024"
+description = "a feature-rich TUI RSS Reader based on the news-flash library"
+repository = "https://github.com/christo-auer/eilmeldung"
+license = "GPL-3.0-or-later"
+keywords = [ "rss", "tui", "news", "newsflash" ]
+categories = [ "command-line-utilities" ]
+publish = true
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
+
+[dependencies]
+arboard = { version = "3.7.0", default-features = false, features = ["wayland-data-control" ] }
+clap = { version = "4.6.7", features = ["derive"] }
+color-eyre = "0.6.5"
+config = "0.15.27"
+directories = "6.0.0"
+futures = "0.3.34"
+fuzzy-matcher = "0.3.7"
+getset = "0.1.7"
+htmlescape = "0.3.1"
+if-watch = { version = "3.2.2", features = ["tokio"] }
+image = "0.25.10"
+indexmap = { version = "2.14.2", features = ["serde"] }
+inquire = "0.9.4"
+itertools = "0.14.0"
+libc = "0.2"
+log = "0.4.34"
+logos = "0.16.1"
+news-flash = { version = "5.0.0", features = ["image-downloader"] }
+notify-rust = "4.18.2"
+paste = "1.0.15"
+parse_datetime = "0.18.0"
+percent-encoding = "2.3.2"
+ratatui = { version = "0.30.2", features = ["all-widgets", "palette", "serde"] }
+ratatui-image = { version = "11.1.0", default-features = false, features = ["serde", "tokio"] }
+ratatui-textarea = "0.9.3"
+regex = "1.13.1"
+reqwest = { version = "0.13", default-features = false, features = ["http2", "charset", "brotli"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+shell-words = "1.1.1"
+string_manipulation_utf8 = "0.3.0"
+strum = { version = "0.28.0", features = ["derive", "strum_macros"] }
+termimad = "0.34.1"
+thiserror = "2.0.21"
+throbber-widgets-tui = "0.11.1"
+tokio = { version = "1.54.1", features = ["macros", "tokio-macros", "time", "process", "io-util", "rt-multi-thread" ] }
+toml = "1.1.8"
+tui-logger = { version = "0.18.3", features = ["crossterm"] }
+tui-tree-widget = "0.24.1"
+url = "2.5.8"
+webbrowser = "1.2.5"
+shellexpand = "3.1.2"
+include_dir = { version = "0.7.4" }
+serde_yaml = "0.9.34"
+async-trait = "0.1.92"
+limner = { version = "0.10.0", features = ["image-protocol", "syntax-highlighting"] }
+bytesize = { version = "2.7.0", features = ["serde"] }
+html-to-markdown-rs = "3.19.1"
+mini-moka = "0.10.3"
+jiff = "1.0.3"
+
+[dev-dependencies]
+claims = "0.8.0"
+rstest = "0.26.1"
+serde_assert = "0.8.0"
+insta = { version = "1.49.0" }
+pretty_assertions = "1.4.1"
+```
+
+## dependencies
+
+- #### `arboard`
+
+  클립보드와 상호작용하기 위한 크로스플랫폼(`Linux`, `macOS`, `Windows`) 라이브러리이다. \
+  복사, 붙여넣기(텍스트와 이미지 데이터)를 지원한다.
+
+- #### `clap`
+
+  Command line 인자를 파싱한다.
+
+- #### `color-eyre`
+
+  에러 핸들링을 하거나 리포트를 쉽게 하도록 지원한다.
+
+- #### `config`
+
+  계층형 설정 시스템을 지원한다.
+  (여러 설정소스를 순서대로 쌓아서 뒤에 읽은 설정으로 앞의 값을 덮어쓴다.)
+
+- #### `directories`
+
+  OS 표준에 맞게 표준 경로를 제공하는 크레이트
+  (`Linux`, `macOS`, `Windows`)
+
+- #### `futures`
+
+  비동기 연산의 추상화(`Future`, `Stream`)를 지원한다.
+  (zero allocation, composability, iterator-like interface 를 지원한다.)
+
+- #### `fuzzy-matcher`
+
+  퍼지 매칭(유사 문자열 매칭) 크레이트.
+
+- #### `getset`
+
+  구조체 필드에 getter, setter를 생성하는 매크로 크레이트.
+
+- #### `htmlescape`
+
+  HTML 엔티티를 인코딩, 디코딩을 하기 위한 크레이트.
+  (html markup 에서 특수문자와 같이 인코딩 충돌이 발생할 수 있는 문자를 안전하게 표현하기 위한 문자열 표기를 지원한다.)
+
+- #### `if-watch`
+
+  각 OS별 네트워크 상태 변화를 비동기적으로 감지하는 크레이트.
+
+- #### `image`
+
+  이미지 처리 크레이트.
+  (일반적인 이미지 포맷에 대한 이미지 처리 기능과 인코더, 디코더를 제공한다.)
+
+- #### `indexmap`
+
+  빠른 반복(iteration)과 일관된 순서를 지원하는 해시테이블 크레이트.
+
+- #### `inquire`
+
+  터미널에서 interactive prompts를 만들기 위한 라이브러리.
+
+- #### `itertools`
+
+  추가적인 이터레이터 어댑터, 메서드, free functions, 매크로를 제공한다.
+
+- #### `libc`
+
+  `libc`와 같은 플랫폼 라이브러리에 대한 raw FFI 바인딩.
+
+- #### `log`
+
+  로깅 퍼사드(logging facade).
+
+- #### `logos`
+
+  렉서(Lexer, 어휘 분석기)를 만들어준다.
+  (매크로 기반 생성)
+
+- #### `news-flash`
+
+  모던 피드 리더(Miniflux, FressRss 등)를 위한 베이스 라이브러리.
+
+- #### `notify-rust`
+
+  데스크톱 알림을 표시(`Linux`, `BSD`, `macOS`). 순수 rust D-Bus 클라이언트 및 서버를 포함.
+
+- #### `paste`
+
+  토큰 붙여넣기가 필요한 상황을 위한 매크로
+  (반복적인 이름 짓기 보일러플레이트를 줄인다.)
+
+- #### `parse_datetime`
+
+  사람이 읽기 쉬운 형태의 시간 문자열을 파시해 Jiff zoned datetime으로 변환하는 라이브러리.
+
+- #### `percent-encoding`
+
+  퍼센트 인코딩, 디코딩 라이브러리
+  (URL, URI에서 그대로 쓰면 파싱이 깨지거나 허용되지 않는 문자를 `%` 뒤에 16진수형태로 바꾸어 표현)
+  `htmlescape`와 비슷
+
+- #### [`ratatui`](/blog/rust/crates/ratatui)
+
+  TUI를 만드는데 사용하는 라이브러리
+
+- #### `ratatui-image`
+
+  `ratatui`를 위한 이미지 위젯 크레이트.
+  (`Sixel`, `Kitty`, `iTerm2`등을 지원)
+
+- #### `ratatui-textarea`
+
+  `ratatui`를 위한 텍스트 에디터 위젯.
+  다중 텍스트 에디터(Multi-line text editor)를 TUI앱의 구성요소로 넣을 수 있다.
+
+- #### `regex`
+
+  정규표현식 구현체.
+  finite automata를 사용해 모든 입력에 대해 linear time 매칭을 보장.
+
+- #### `reqwest`
+
+  고주준 HTTP 클라이언트 라이브러리
+
+- #### `serde`
+
+  일반적인 직렬화, 역직렬화 라이브러리
+
+- #### `serde_json`
+
+  JSON 직렬화 파일 포맷을 다루는 라이브러리
+
+- #### `shell-words`
+
+  `UNIX` shell의 파싱 규칙에 따라 command line 문자열을 처리하는 라이브러리
+
+- #### `string_manipulation_utf8`
+
+  바이트 오프셋 대신 문자(character) 단위 위치·인덱스 조작을 제공하는 크레이트
+
+- #### `strum`
+
+`emun`과 `String` `&str`을 함께 다룰 때 enum을 문자열로 변환하거나 문자열로부터 파싱하는 등의 작업을 자동화한다.
+
+- #### `termimad`
+
+  터미널을 위한 마크다운 렌더러
+
+- #### `thiserror`
+
+  표준 라이브러리 `std::error::Error` 트레이트를 쉽게 구현해주는 매크로를 제공하는 라이브러리
+
+- #### `throbber-widgets-tui`
+
+  TUI 화면 안에서 비동기 작업이나 백그라운드 처리 중임을 시각적으로 알려주는 스피너/로딩 위젯
+
+- #### `tokio`
+
+  비동기 I/O 기반 앱을 만들기 위한 event-driven, non-blocking I/O 플랫폼
+
+- #### `toml`
+
+  TOML 형식 파일 및 스트림을 위한 Rust 인코더 및 디코더.
+  Rust 구조체를 TOML 데이터로 직렬화, 역직렬화하는 트레이트를 제공
+
+- #### `tui-logger`
+
+  `ratatui`를 위한 스마트 위젯을 갖춘 로거
+
+- #### `url`
+
+  WHATWG URL 표준을 기반으로 하는 URL 라이브러리
+
+- #### `webbrowser`
+
+  URL을 웹 브라우저로 열어주는 크레이트
+
+- #### `shellexpand`
+
+  문자열 안의 shell 스타일 확장을 처리하는 크레이트
+  (CLI, TUI 에서 `~path` `$HOME` 처럼 경로·변수 표기를 적었을 때 문자열에 포함된 셸 스타일 의 확장을 풀어주는 역할)
+
+- #### `include_dir`
+
+  폴더의 내용을 컴파일 타임에 바이너리 안에 내장하는 크레이트
+
+- #### `serde_yaml`
+
+  `serde` 직렬화 프레임워크를 위한 YAML 포멧 라이브러리
+
+- #### `async-trait`
+
+  비동기 트레이트 메서드를 위한 타입 제거를 제공하는 크레이트
+  (트레이트 안의 `async fn`은 호출될 때마다 익명의 `Future`타입을 만들어 낸다. -> 트레이트를 동작 디스패치(`dyn Trait`)로 다루거나, 객체 안정성(object safety / dyn compatibility)이 필요한 구조에서 `async`를 쓰면 반환되는 `Future`를 힙 할당(`Box<dyn Future<...> + Send + ...`) 형태로 감싸 타입을 지워주는 처리가 필요하다.)
+
+- #### `limner`
+
+  markdown 요소를 TUI 위젯 체계로 표시해주는 `ratatui용 렌더러
+
+- #### `bytesize`
+
+  byte count표현을 위한 시맨틱 래퍼(sementic wrapper) 크레이트
+
+- #### `html-to-markdown-rs`
+
+  HTML을 markdown으로 변환하는 크레이트
+
+- #### `mini-moka`
+
+  동시성을 지원하는 캐시 라이브러리 `Moka`의 가벼운 버전
+
+- #### `jiff`
+
+  잘못된 시간 연산이나 시간대 실수를 피하도록 설계된 날짜·시간 라이브러리
+
+## dev-dependencies
+
+- #### `claims`
+
+  테스트를 위한 assertion 매크로 모음 크레이트
+
+- #### `rstest`
+
+  fixture 기반 테스트 프레임워크.
+  procedural macro를 사용해 fixture와 테이블기반 텍스트를 구현한다.
+
+- #### `serde_assert`
+
+  `serde`의 직렬화 역직렬화 구현을 테스트하기 위한 라이브러리
+
+- #### `insta`
+
+  스냅샷 테스팅 라이브러리
+  기대되는 출력 형태가 길거나 구조화되어 있을 때, 기준이 되는 출력을 파일로 저장하고, 이후 테스트 실행 결과와 비교해 변경 사항을 검토·승인 할 수 있게 해주는 스냅샷 테스팅 크레이트
+
+- #### `pretty_assertions`
+
+  색상 표시를 지원하는 `assert_eq!` `assert_ne!`를 대체하는 테스트 크레이트
