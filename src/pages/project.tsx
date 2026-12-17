@@ -10,6 +10,11 @@ export default function ProjectsPage(): JSX.Element {
       description: "ODOC 프로젝트 설명 및 아카이브입니다.",
       permalink: "/project/odoc", // 실제 연결될 문서 주소
     },
+    {
+      title: "TUI Trading System",
+      description: "Terminal User Interface Trading System 만들기",
+      permalink: "/project/tui_trading_system",
+    },
   ];
 
   return (
