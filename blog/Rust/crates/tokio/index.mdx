@@ -1,0 +1,36 @@
+---
+# 1. 기본 정보 및 SEO
+title: "[tokio] INDEX"
+description: "Rust의 비동기 런타임 크레이트인 tokio에 대하여"
+slug: "/rust/crates/tokio"
+authors: unani
+
+# 2. 작성일 및 상태 제어
+date: 2026-12-22 13:20
+draft: false
+
+# 3. 사이드바 및 네비게이션 제어
+sidebar_label: "[Rust|tokio] INDEX"
+#sidebar_position: 1
+
+# 4. 분류 및 메타데이터
+tags: [Rust, tokio, async, asynchronous]
+keywords: [Rust, tokio, async, asynchronous]
+#image: "/img/social-card.png"
+---
+
+# [tokio] INDEX
+
+[`tokio` 공식문서](https://docs.rs/tokio/latest/tokio/index.html)
+
+`tokio`는 네트워크 앱을 작성하기 위한 런타임이다.
+
+Rust언어로 비동기 애플리케이션을 작성하기 위한 이벤트 기반(event-driven), 논블로킹(non-blocking) I/O 플랫폼이다.
+
+{/*truncate*/}
+
+`tokio`는 다음의 다음의 주요 컴포넌트를 제공한다.
+
+- 동기화 원시(premitive) 타입 channels, itmeouts, sleeps, intervals과 같은 비동기 태스크를 다루는 도구를 제공.
+- `TPC/UDP sockets`, filesystem operations, 프로세스 및 시그널 관리를 포함해 비동기 I/O를 수행하는 API.
+- 태스크 스케줄러, 운영체에 이벤트 큐(`epoll`, `kqueue`, `IOCP`, 등...) 기반 I/O 드라이버, 고성능 타이머를 포함한 비동기 코드 실행용 런타임.
