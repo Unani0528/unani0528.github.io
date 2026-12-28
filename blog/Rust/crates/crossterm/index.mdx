@@ -1,0 +1,83 @@
+---
+# 1. 기본 정보 및 SEO
+title: "[crossterm] INDEX"
+description: "crossterm에 대하여"
+slug: "/rust/crates/crossterm"
+authors: unani
+
+# 2. 작성일 및 상태 제어
+date: 2026-12-28 13:55
+draft: false
+
+# 3. 사이드바 및 네비게이션 제어
+sidebar_label: "[Rust|crossterm] INDEX"
+# sidebar_position: 1
+
+# 4. 분류 및 메타데이터
+tags: [Rust, crossterm, ratatui, terminal]
+keywords: [Rust, crossterm, ratatui, terminal]
+# image: "/img/social-card.png"
+---
+
+# [crossterm] INDEX
+
+크로스 플랫폼 text based interface를 작성할 수 있는 터미널 조작 라이브러리이다.
+(`UNIX`, `Windows` 터미널을 지원)
+
+{/*truncate*/}
+
+## Command API
+
+`command API`는 `crossterm`을 쉽게 사용할 수 있도록하고 명령어를 실행하거나 실행 방법을 조작할 수 있다.
+
+### 지원되는 Commands
+
+- `mod cursor`
+  - Visibility
+  - Appearance
+  - Position
+- `mod event`
+  - Keybaord evnets
+  - Mouse event
+- `mod style`
+  - Colors
+  - Attributes
+- `mod terminal`
+  - Scrolling
+  - Miscellaneous
+  - Alternate screen
+- `mod clipboard`
+  - Clipboard
+
+### Command 실행
+
+두 가지의 다른 명령어 실행방법이 있다.
+
+- `Lazy Execution`
+- `Direct Execution`
+
+#### Lazy Execution
+
+터미널 버퍼로 바이트들을 flushing 하는것은 무거운 시스템 콜(heavy system call)이다.
+터미널에서 많은 작업을 할 때 flushing system call을 많이 하는것 보다 데이터를 모아서 일정시간마다(주기적으로) flushing 하는것이 더 효율적이다.
+(ex. TUI editor)
+
+crossterm은 `queue`를 통해서 이것을 지원한다.
+`queue`를 사용하면 큐에 commands를 쌓아두고, `Write::flush`를 사용해서 호출할 수 있다.
+(명령어가 실행)
+
+[예시](https://docs.rs/crossterm/latest/crossterm/#examples)
+
+#### Direct Execution
+
+많은 앱에서는 flushing 효율성이 별로 중요하지 않다.
+이 경우 command를 즉시 실행한다.
+
+`std::io`를 구현한 사용자 정의 버퍼를 전달할 수 있다.
+command는 버퍼에서 실행된다.
+가장 흔한 버퍼는 `std::io::stdout`이지만 `std::io::stderr`도 사용되기도 한다.
+
+[예시](https://docs.rs/crossterm/latest/crossterm/#examples-1)
+
+---
+TUI 앱을 것처럼 계속 변경사항을 띄워햐 하는 경우에는 `Lazy Execution`이 더 적합하다.
