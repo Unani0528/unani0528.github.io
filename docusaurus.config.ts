@@ -60,7 +60,7 @@ const config: Config = {
           },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl: "https://github.com/unani0528/unani0528.github.io",
+          editUrl: "https://github.com/Unani0528/unani0528.github.io/tree/edit(web)",
           // Useful options to enforce blogging best practices
           onInlineTags: "warn",
           onInlineAuthors: "warn",
